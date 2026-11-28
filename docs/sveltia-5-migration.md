@@ -1,10 +1,12 @@
 # Sveltia CMS 5 migration
 
-The workspace baseline remains Sveltia CMS **0.269.2**. **5.0.3** is a staged
-candidate, not a change to the default dependency. Sveltia skipped versions
-1 through 4. The [5.0 release notes](https://github.com/sveltia/sveltia-cms/releases/tag/v5.0.0)
+Integration **0.4.0** changes the default from Sveltia CMS **0.269.2** to
+**5.0.4**. Astro's peer range is unchanged. Sveltia skipped versions 1 through 4.
+The [5.0 release notes](https://github.com/sveltia/sveltia-cms/releases/tag/v5.0.0)
 and [upstream migration guide](https://sveltiacms.app/docs/migration/earlier-versions)
-list the removed settings. In 5, those settings prevent the CMS from loading.
+list the removed settings. Replace them in the Astro integration's `config`
+before upgrading: they prevent the Sveltia 5 admin from loading, even if Astro
+builds successfully.
 
 | Removed setting                                       | Replacement                                                                           |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -17,8 +19,10 @@ list the removed settings. In 5, those settings prevent the CMS from loading.
 | Collection `yaml_quote: true`                         | `quote: double` under the global `output.yaml` options                                |
 
 Moving `slug_length` and `yaml_quote` to global settings can affect other
-collections. The i18n replacements configure the CMS editor; they do not add
-localized layout support to `sveltiaLoader`. See the
+collections. The [example config](../example/astro.config.mjs) shows the
+replacement `output: { yaml: { quote: "double" } }`. The i18n replacements
+configure the CMS editor; they do not add localized layout support to
+`sveltiaLoader`. The upgrade does not rewrite existing source files. See the
 [compatibility matrix](compatibility.md) for loader-supported storage.
 
 Sveltia 5 still exports `CmsConfig` and the named `init({ config })` function
@@ -48,26 +52,26 @@ already installed, omit `--install-browser`. With no `--archive`, the locked
 lane uses the workspace's built `dist/` instead of extracting a tarball. It
 uses the frozen workspace's Sveltia and Astro dependencies in both cases.
 
-The candidate checks out no new code and changes no tracked manifest or lockfile.
-It copies the workspace metadata and source, sets the exact candidate in the
-temporary manifest, installs, builds, and packs it before running the same
-browser gate. `CMS_BROWSER_CANDIDATE` can select another exact version for an
-explicit trial.
+For an isolated trial, `--candidate VERSION` copies the workspace metadata and
+source, selects the exact version in the temporary manifest, and installs,
+builds, and packs it before running the same browser gate. It does not change
+the checkout's manifest or lockfile.
 
 ```sh
-bash scripts/check-cms-browser.sh --candidate --install-browser
+bash scripts/check-cms-browser.sh --candidate 5.0.4 --install-browser
 ```
 
 `CMS_BROWSER_KEEP_TMP=1` retains the temporary workspace for diagnosis.
 `CMS_BROWSER_FIXTURE_DIR` optionally records the initial JSON save and the final
-Markdown bundle and image as exact bytes. The two versioned captures in
-`fixtures/` were identical in this probe; both are replayed by the packed
-consumer check. Browser requests outside the loopback preview origin are blocked.
+Markdown bundle and image as exact bytes. The compatibility workflow uploads these saved bytes as `cms-fixtures`.
+The packed consumer check replays the versioned captures in `fixtures/`,
+including the original 0.269.2 files. Browser requests outside the loopback
+preview origin are blocked.
 
 ## Verified coverage
 
-Both **0.269.2** and **5.0.3** passed with Astro **7.4.13**, Node **22.23.4**,
-and headless Chromium:
+The round trip checks the following with Astro **7.4.13** and Node **22.23.4**.
+It previously passed in Chromium on **0.269.2** and **5.0.3**:
 
 - The built admin route loads under a non-root base path and the real `test-repo`
   backend opens without credentials.
@@ -86,13 +90,12 @@ checkout. The check reads the saved bytes from OPFS without reserializing and
 copies them into the disposable Astro site before each build. It does not
 simulate a Git commit or delete, use a mocked CMS backend, or verify live Git
 provider authentication or Git writes, editorial workflow, localization, or
-every widget and format. The candidate result is evidence for these paths only,
-not a release or a change to the default version.
+every widget and format.
 
 The separate [compatibility workflow](../.github/workflows/compatibility.yml) probes
-Playwright Firefox and WebKit. Firefox passed the baseline round trip on Ubuntu.
-WebKit needs a disposable persistent profile for origin-private file storage;
-the probe is not required for release. The scheduled
+Playwright Firefox and WebKit on Ubuntu. WebKit uses a disposable persistent
+profile for origin-private file storage. These probes are separate from the
+required Chromium check. The scheduled
 Chromium provider probes check the token sign-in UI for GitHub, GitLab, Gitea,
 and Forgejo with network access blocked; they never enter a token, authenticate,
 or issue a Git write. Live provider compatibility requires a separately

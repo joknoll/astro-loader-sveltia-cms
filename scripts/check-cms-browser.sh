@@ -9,7 +9,7 @@ install_browser=false
 engine=${CMS_BROWSER_ENGINE:-chromium}
 provider=${CMS_BROWSER_PROVIDER:-}
 usage() {
-    printf 'Usage: bash %s [--archive package.tgz | --candidate] [--install-browser]\n' "$0" >&2
+    printf 'Usage: bash %s [--archive package.tgz | --candidate VERSION] [--install-browser]\n' "$0" >&2
     exit 2
 }
 while [[ $# -gt 0 ]]; do
@@ -18,14 +18,16 @@ while [[ $# -gt 0 ]]; do
             [[ $# -ge 2 ]] || usage
             archive=$(realpath "$2")
             shift ;;
-        --candidate) candidate=${CMS_BROWSER_CANDIDATE:-5.0.3} ;;
+        --candidate)
+            [[ $# -ge 2 && $2 =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || usage
+            candidate=$2
+            shift ;;
         --install-browser) install_browser=true ;;
         *) usage ;;
     esac
     shift
 done
 [[ -z $archive || -z $candidate ]] || usage
-[[ -z $candidate || $candidate =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || usage
 case "$engine" in chromium|firefox|webkit) ;; *) usage ;; esac
 case "$provider" in ""|github|gitlab|gitea|forgejo) ;; *) usage ;; esac
 [[ -z $provider || $engine == chromium ]] || usage
