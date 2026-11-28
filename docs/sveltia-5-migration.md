@@ -70,8 +70,12 @@ preview origin are blocked.
 
 ## Verified coverage
 
-The round trip checks the following with Astro **7.4.13** and Node **22.23.4**.
-It previously passed in Chromium on **0.269.2** and **5.0.3**:
+The isolated **5.0.4** trial passed in Chromium, Firefox and WebKit on Ubuntu
+with Astro **7.4.13** and Node **22.23.4**. The same round trip previously passed
+in Chromium on **0.269.2** and **5.0.3**. The versioned captures of the JSON
+entry, Markdown bundle and PNG were byte-identical across all three versions.
+
+The round trip verifies:
 
 - The built admin route loads under a non-root base path and the real `test-repo`
   backend opens without credentials.
