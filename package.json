@@ -1,6 +1,6 @@
 {
     "name": "astro-loader-sveltia-cms",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "Sveltia CMS integration for Astro",
     "keywords": [
         "astro-integration",
@@ -46,7 +46,7 @@
         "prepare": "vp config"
     },
     "dependencies": {
-        "@sveltia/cms": "^0.269.2",
+        "@sveltia/cms": "^5.0.4",
         "typescript": "^6.0.3",
         "zod": "^4.6.7",
         "zod-to-ts": "^2.1.0"

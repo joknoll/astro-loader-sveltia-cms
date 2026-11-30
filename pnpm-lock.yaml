@@ -191,8 +191,8 @@ importers:
   .:
     dependencies:
       '@sveltia/cms':
-        specifier: ^0.269.2
-        version: 0.269.2
+        specifier: ^5.0.4
+        version: 5.0.4
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -1370,10 +1370,10 @@ packages:
     resolution: {integrity: sha512-xSMZIoi9tqXNXNdcJWdvVSiNmFiHnE8PjlV9Yb0I33zX2UrbNooiVpOdAvEjdrYYLLUEnvvqCnm+wTyU12wDng==}
     engines: {node: '>=22'}
 
-  '@sveltia/cms@0.269.2':
-    resolution: {integrity: sha512-5uC/OyVzJvMmKtZoplTOz0HLFU6jMrhYhRzH0iPs1P6oT+i9lhhw7gCyYi4S8iCBUG89TXUwW1HlnKEUJuxQHg==}
+  '@sveltia/cms@5.0.4':
+    resolution: {integrity: sha512-mBkkRVPWV0ZWS9gr/OD7T5QLqzNsqkc4bvB47dS3dAHlVwa3kT3Zql3ZJP1wD4H3Z+FrMDUE8fUDuO+qUpWUBA==}
     peerDependencies:
-      '@types/react': ^19.3.0
+      '@types/react': ^19.3.3
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -3374,7 +3374,7 @@ snapshots:
 
   '@sindresorhus/transliterate@3.1.0': {}
 
-  '@sveltia/cms@0.269.2':
+  '@sveltia/cms@5.0.4':
     dependencies:
       '@shikijs/langs': 4.6.0
       '@shikijs/themes': 4.6.0
