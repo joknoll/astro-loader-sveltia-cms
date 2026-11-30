@@ -144,7 +144,8 @@ printf -- '---\n---\n' > content/empty/last.md
 cp "$fixtures/inferred.json" content/inferred/one.json
 cp "$fixtures/numbers.json" content/numbers/one.json
 cp "$fixtures/keyed.json" content/keyed/one.json
-for version in 0.269.2 5.0.3; do
+browser_versions=(0.269.2 5.0.3 5.0.4)
+for version in "${browser_versions[@]}"; do
     fixture="$root/fixtures/sveltia-$version"
     bundle="content/browserBundle/$version"
     mkdir -p "$bundle"
@@ -180,7 +181,7 @@ cmp .astro/loaders/posts.ts warm-types.ts
 
 TZ=Asia/Tokyo build --force
 cmp .astro/loaders/posts.ts warm-types.ts
-node --input-type=commonjs - <<'JS'
+node --input-type=commonjs - "${browser_versions[@]}" <<'JS'
 const assert = require("node:assert/strict");
 const clean = require("./dist/entries.json");
 assert.deepEqual(require("./warm.json"), clean, "Warm build must match a clean build after a CMS field change");
@@ -208,7 +209,7 @@ assert.deepEqual(clean.numbers, { title: "Numbers Coverage", total: 3 });
 assert.deepEqual(clean.keyed, [{ key: "book", label: "Example Book" }]);
 assert.equal(clean.date, "2026-01-02T03:04:05.000Z");
 assert.equal(clean.empty, 0);
-const versions = ["0.269.2", "5.0.3"];
+const versions = process.argv.slice(2);
 assert.deepEqual(clean.browserJson, versions.map((id) => ({
     id, title: "Browser Post", body: "Created via CMS: café.",
 })));

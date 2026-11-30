@@ -45,7 +45,7 @@ jobs:
               run: bash scripts/check-packed-consumer.sh "$RUNNER_TEMP/astro-loader-sveltia-cms.tgz" latest "$PACKAGE_MANAGER"
 
     extended:
-        name: MDX, Node SSR and candidate CMS
+        name: MDX, Node SSR and provider sign-in
         runs-on: ubuntu-latest
         timeout-minutes: 20
         steps:
@@ -65,8 +65,17 @@ jobs:
                   vp pm pack --out "$RUNNER_TEMP/astro-loader-sveltia-cms.tgz"
                   bash scripts/check-astro-adapters.sh "$RUNNER_TEMP/astro-loader-sveltia-cms.tgz"
 
-            - name: Check the staged CMS candidate in Chromium
-              run: bash scripts/check-cms-browser.sh --candidate --install-browser
+            - name: Capture the locked CMS's saved fixture bytes
+              env:
+                  CMS_BROWSER_FIXTURE_DIR: ${{ runner.temp }}/cms-fixtures
+              run: bash scripts/check-cms-browser.sh --archive "$RUNNER_TEMP/astro-loader-sveltia-cms.tgz" --install-browser
+
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: cms-fixtures
+                  path: ${{ runner.temp }}/cms-fixtures
+                  if-no-files-found: error
+                  retention-days: 7
 
             - name: Check provider sign-in screens without authenticating
               run: |

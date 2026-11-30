@@ -14,6 +14,7 @@ export default defineConfig({
 
                 media_folder: "/src/assets/media",
                 public_folder: "@/assets/media",
+                output: { yaml: { quote: "double" } },
 
                 collections: [
                     {
