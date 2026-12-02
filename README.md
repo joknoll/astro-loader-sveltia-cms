@@ -51,7 +51,12 @@ are unsupported. Astro needs a parser for the chosen file extension. Relations u
 Astro collection keys and entry IDs, not custom `value_field` mappings.
 
 Run Astro from the site root with the default `.astro` directory, or pass a CMS
-collection object directly to `sveltiaLoader` instead of a name.
+collection object directly to `sveltiaLoader` instead of a name. If the CMS admin lives
+in a separate Astro project, import the collection definition and pass it directly:
+`sveltiaLoader(postsCollection)`.
+
+Upgrading from 0.1 or 0.2? Read the [0.3.0 upgrade notes](docs/upgrading-to-0.3.md)
+and the [Sveltia 5 migration](docs/sveltia-5-migration.md).
 
 See the [example site](example/) and [image guide](docs/image-optimization.md).
 
