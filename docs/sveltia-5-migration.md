@@ -28,8 +28,8 @@ configure the CMS editor; they do not add localized layout support to
 Sveltia 5 still exports `CmsConfig` and the named `init({ config })` function
 from `@sveltia/cms`. Its npm module does not initialize automatically. The
 integration keeps explicit initialization with the injected config and
-`load_config_file: false`. The browser gate checks that neither lane requests a
-separate config file.
+`load_config_file: false`. The browser gate checks that the admin does not
+request a separate config file.
 
 ## Browser gate
 
@@ -48,9 +48,9 @@ bash scripts/check-cms-browser.sh --archive "$RUNNER_TEMP/astro-loader-sveltia-c
 pinned `@playwright/test@1.65.0` installed in a temporary npm prefix. The
 installer needs public registry/browser downloads and may use `sudo` for
 Ubuntu system packages. For local runs with the matching Chromium and libraries
-already installed, omit `--install-browser`. With no `--archive`, the locked
-lane uses the workspace's built `dist/` instead of extracting a tarball. It
-uses the frozen workspace's Sveltia and Astro dependencies in both cases.
+already installed, omit `--install-browser`. With no package selection flag,
+the gate uses the workspace's built `dist/`. That mode and `--archive` both use
+the frozen workspace's Sveltia and Astro dependencies.
 
 For an isolated trial, `--candidate VERSION` copies the workspace metadata and
 source, selects the exact version in the temporary manifest, and installs,
@@ -60,6 +60,12 @@ the checkout's manifest or lockfile.
 ```sh
 bash scripts/check-cms-browser.sh --candidate 5.0.4 --install-browser
 ```
+
+The scheduled compatibility probe also runs `--published`. After a frozen
+workspace install, it installs the integration from npm's `latest` tag in a
+fresh project with the workspace's exact Astro version. npm resolves the
+published Sveltia range independently of the workspace lockfile. This check can
+find regressions that reach fresh installs without a new integration release.
 
 `CMS_BROWSER_KEEP_TMP=1` retains the temporary workspace for diagnosis.
 `CMS_BROWSER_FIXTURE_DIR` optionally records the initial JSON save and the final
