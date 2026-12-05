@@ -1,7 +1,7 @@
 # Sveltia CMS 5 migration
 
 Integration **0.4.0** changes the default from Sveltia CMS **0.269.2** to
-**5.0.4**. Astro's peer range is unchanged. Sveltia skipped versions 1 through 4.
+**5.0.4** initially (the workspace now locks **5.0.6**). Astro's peer range is unchanged. Sveltia skipped versions 1 through 4.
 The [5.0 release notes](https://github.com/sveltia/sveltia-cms/releases/tag/v5.0.0)
 and [upstream migration guide](https://sveltiacms.app/docs/migration/earlier-versions)
 list the removed settings. Replace them in the Astro integration's `config`
@@ -58,7 +58,7 @@ builds, and packs it before running the same browser gate. It does not change
 the checkout's manifest or lockfile.
 
 ```sh
-bash scripts/check-cms-browser.sh --candidate 5.0.4 --install-browser
+bash scripts/check-cms-browser.sh --candidate 5.5.0 --install-browser
 ```
 
 The scheduled compatibility probe also runs `--published`. After a frozen
@@ -75,6 +75,8 @@ including the original 0.269.2 files. Browser requests outside the loopback
 preview origin are blocked.
 
 ## Verified coverage
+
+The December 3, 2026 [PR CI run](https://github.com/joknoll/astro-loader-sveltia-cms/actions/runs/47058562169) passed the Chromium round trip with the locked **5.0.6**. Firefox and WebKit results for 5.0.6 and the exact 5.5.0 candidate must be verified separately.
 
 The isolated **5.0.4** trial passed in Chromium, Firefox and WebKit on Ubuntu
 with Astro **7.4.13** and Node **22.23.4**. The same round trip previously passed
