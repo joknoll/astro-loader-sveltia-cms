@@ -5,7 +5,7 @@ allowBuilds:
     esbuild: true
     sharp: true
 catalog:
-    astro: ^7.4.13
+    astro: ^7.4.14
     vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
     vite-plus: 1.7.0
 overrides:
