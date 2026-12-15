@@ -46,13 +46,13 @@
         "prepare": "vp config"
     },
     "dependencies": {
-        "@sveltia/cms": "^5.0.6",
+        "@sveltia/cms": "^5.7.5",
         "typescript": "^6.0.3",
         "zod": "^4.6.7",
         "zod-to-ts": "^2.1.0"
     },
     "devDependencies": {
-        "@types/node": "^22.20.7",
+        "@types/node": "^22.20.8",
         "astro": "catalog:",
         "vite": "catalog:",
         "vite-plus": "catalog:"
